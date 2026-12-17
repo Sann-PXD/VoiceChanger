@@ -45,7 +45,7 @@ public class VoiceService extends IVoice.Stub {
     } catch (Throwable e) {
       Log.e("VoiceChanger", "start", e);
       stop();
-      return "Gagal: " + (e.getCause() != null ? e.getCause() : e);
+      return "Gagal: " + Log.getStackTraceString(e);
     }
   }
 
@@ -72,4 +72,4 @@ public class VoiceService extends IVoice.Stub {
     if (mic != null) { mic.release(); mic = null; }
     if (injector != null) { injector.close(); injector = null; }
   }
-        }
+}

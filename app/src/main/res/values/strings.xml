@@ -1,0 +1,5 @@
+<resources>
+  <string name="app_name">Voice Changer</string>
+  <string name="on">NYALAKAN</string>
+  <string name="off">MATIKAN</string>
+</resources>

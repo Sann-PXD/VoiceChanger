@@ -1,0 +1,11 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.imut.voice'
+  compileSdk 34
+  defaultConfig { applicationId 'com.imut.voice'; minSdk 31; targetSdk 34; versionCode 3; versionName '2.0' }
+  buildFeatures { aidl true }
+}
+dependencies {
+  implementation 'dev.rikka.shizuku:api:13.1.5'
+  implementation 'dev.rikka.shizuku:provider:13.1.5'
+}

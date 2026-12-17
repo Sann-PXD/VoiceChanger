@@ -25,7 +25,10 @@ public class MainActivity extends Activity {
         else if (service.isRunning()) status.setText("Aktif");
       } catch (RemoteException e) { status.setText(e.toString()); }
     }
-    public void onServiceDisconnected(ComponentName n) { service = null; }
+    public void onServiceDisconnected(ComponentName n) {
+      service = null;
+      status.setText("Service terputus");
+    }
   };
 
   @Override protected void onCreate(Bundle state) {
@@ -33,8 +36,9 @@ public class MainActivity extends Activity {
     setContentView(R.layout.main);
     settings = new Settings(this);
     args = new Shizuku.UserServiceArgs(new ComponentName(this, VoiceService.class))
-        .daemon(true).processNameSuffix("voice").version(3);
+        .daemon(true).processNameSuffix("voice").version(4);
     status = findViewById(R.id.status);
+    status.setTextIsSelectable(true);
     info = findViewById(R.id.info);
     bars = new SeekBar[]{findViewById(R.id.pitch), findViewById(R.id.formant),
         findViewById(R.id.gain), findViewById(R.id.gate)};
@@ -47,6 +51,8 @@ public class MainActivity extends Activity {
       });
     }
     setupPresets();
+    findViewById(R.id.test).setOnClickListener(v ->
+        MicTest.run((Button) v, findViewById(R.id.result)));
     findViewById(R.id.on).setOnClickListener(v -> { wantStart = true; connect(); });
     findViewById(R.id.off).setOnClickListener(v -> {
       wantStart = false;
@@ -103,12 +109,14 @@ public class MainActivity extends Activity {
       status.setText("Izinkan Shizuku, lalu tekan Nyalakan lagi");
       return;
     }
-    if (service == null) Shizuku.bindUserService(args, conn);
-    else start();
+    if (service != null) { start(); return; }
+    status.setText("Menghubungkan ke service Shizuku...");
+    try { Shizuku.bindUserService(args, conn); }
+    catch (Exception e) { status.setText("Gagal menghubungkan: " + e); }
   }
 
   private void start() {
     try { status.setText(service.start()); }
     catch (RemoteException e) { status.setText(e.toString()); }
   }
-    }
+}
